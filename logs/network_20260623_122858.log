@@ -1,0 +1,599 @@
+2026-06-23 12:28:58  INFO       Logger initialised  →  d:\studying\Courses\interview\vodafone\Ahmed_Ragab_Technical_Assignment\techlink_automation\logs\network_20260623_122858.log
+2026-06-23 12:28:58  INFO       
+╔═══════════════════════════════════════════════════════════════╗
+║        TechLink Solutions – Network Automation System         ║
+║     HQ Cairo  │  Branch-1 Alexandria  │  Branch-2 Giza        ║
+║            OSPF Single Area 0  │  Dual WAN Redundancy         ║
+╚═══════════════════════════════════════════════════════════════╝
+
+2026-06-23 12:28:58  INFO       Initial OSPF Neighbour Table:
+2026-06-23 12:28:58  INFO       [OSPF] Neighbour table (Area 0):
+2026-06-23 12:28:58  INFO       [OSPF]   HQ-R1       <-->  BR2-R1      State: FULL
+2026-06-23 12:28:58  INFO       [OSPF]   HQ-R1       <-->  BR1-R1      State: FULL
+2026-06-23 12:28:58  INFO       [OSPF]   BR1-R1      <-->  HQ-R1       State: FULL
+2026-06-23 12:28:58  INFO       [OSPF]   BR2-R1      <-->  HQ-R1       State: FULL
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       PHASE 1 – Initial Device Configuration
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ┌─ Configuring: HQ-R1      [ROUTER] @ 192.168.10.10
+2026-06-23 12:28:58  INFO       [SSH]  Connected to HQ-R1 (192.168.10.10)
+2026-06-23 12:28:58  INFO       [CONFIG] Pushing 43 commands to HQ-R1 ...
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# hostname HQ-R1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# ip routing
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# no ip domain-lookup
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# service timestamps log datetime msec
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# logging buffered 16384
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  description Primary WAN Link | HQ to Branch-1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip address 10.0.1.1 255.255.255.252
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  description Backup WAN Link | HQ to Branch-1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip address 10.0.2.1 255.255.255.252
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip ospf cost 100
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# interface GigabitEthernet0/2
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  description Primary WAN Link | HQ to Branch-2
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip address 10.0.3.1 255.255.255.252
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# interface GigabitEthernet0/3
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  description Backup WAN Link | HQ to Branch-2
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip address 10.0.4.1 255.255.255.252
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip ospf cost 100
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# interface GigabitEthernet0/4
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  description LAN Uplink | HQ-R1 to HQ-SW1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip address 10.10.1.1 255.255.255.252
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)# router ospf 1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  auto-cost reference-bandwidth 1000
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  passive-interface default
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no passive-interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  network 10.0.1.1 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no passive-interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  network 10.0.2.1 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no passive-interface GigabitEthernet0/2
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  network 10.0.3.1 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no passive-interface GigabitEthernet0/3
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  network 10.0.4.1 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  no passive-interface GigabitEthernet0/4
+2026-06-23 12:28:58  DEBUG        HQ-R1(config)#  network 10.10.1.1 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG      [SSH]  Disconnected from HQ-R1
+2026-06-23 12:28:58  INFO       [CONFIG] Interface summary for HQ-R1:
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/0          10.0.1.1/30         cost=10    Primary WAN Link | HQ to Branch-1
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/1          10.0.2.1/30         cost=100   Backup WAN Link | HQ to Branch-1
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/2          10.0.3.1/30         cost=10    Primary WAN Link | HQ to Branch-2
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/3          10.0.4.1/30         cost=100   Backup WAN Link | HQ to Branch-2
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/4          10.10.1.1/30        cost=1     LAN Uplink | HQ-R1 to HQ-SW1
+2026-06-23 12:28:58  INFO       └─ HQ-R1: done ✓
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ┌─ Configuring: HQ-SW1     [L3_SWITCH] @ 192.168.10.2
+2026-06-23 12:28:58  INFO       [SSH]  Connected to HQ-SW1 (192.168.10.2)
+2026-06-23 12:28:58  INFO       [CONFIG] Pushing 34 commands to HQ-SW1 ...
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# hostname HQ-SW1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# ip routing
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# no ip domain-lookup
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# service timestamps log datetime msec
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# logging buffered 16384
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# spanning-tree mode rapid-pvst
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# vlan 10
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  name MGMT
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# vlan 20
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  name USERS
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  description LAN Uplink | HQ-SW1 to HQ-R1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  no switchport
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  ip address 10.10.1.2 255.255.255.252
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# interface Vlan10
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  description SVI | Management VLAN 10
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  ip address 192.168.10.1 255.255.255.0
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# interface Vlan20
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  description SVI | Users VLAN 20
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  ip address 192.168.20.1 255.255.255.0
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# ip route 0.0.0.0 0.0.0.0 10.10.1.1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)# router ospf 1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  auto-cost reference-bandwidth 1000
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  passive-interface default
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  no passive-interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  network 10.10.1.2 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  network 192.168.10.1 0.0.0.255 area 0
+2026-06-23 12:28:58  DEBUG        HQ-SW1(config)#  network 192.168.20.1 0.0.0.255 area 0
+2026-06-23 12:28:58  DEBUG      [SSH]  Disconnected from HQ-SW1
+2026-06-23 12:28:58  INFO       [CONFIG] Interface summary for HQ-SW1:
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/1          10.10.1.2/30        cost=1     LAN Uplink | HQ-SW1 to HQ-R1
+2026-06-23 12:28:58  INFO                ✓  Vlan10                      192.168.10.1/24     cost=1     SVI | Management VLAN 10
+2026-06-23 12:28:58  INFO                ✓  Vlan20                      192.168.20.1/24     cost=1     SVI | Users VLAN 20
+2026-06-23 12:28:58  INFO       └─ HQ-SW1: done ✓
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ┌─ Configuring: BR1-R1     [ROUTER] @ 192.168.30.10
+2026-06-23 12:28:58  INFO       [SSH]  Connected to BR1-R1 (192.168.30.10)
+2026-06-23 12:28:58  INFO       [CONFIG] Pushing 29 commands to BR1-R1 ...
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# hostname BR1-R1
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# ip routing
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# no ip domain-lookup
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# service timestamps log datetime msec
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# logging buffered 16384
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  description Primary WAN Link | Branch-1 to HQ
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  ip address 10.0.1.2 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  description Backup WAN Link | Branch-1 to HQ
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  ip address 10.0.2.2 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  ip ospf cost 100
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# interface GigabitEthernet0/2
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  description LAN Uplink | BR1-R1 to BR1-SW1
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  ip address 10.10.2.1 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)# router ospf 1
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  auto-cost reference-bandwidth 1000
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  passive-interface default
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  no passive-interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  network 10.0.1.2 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  no passive-interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  network 10.0.2.2 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  no passive-interface GigabitEthernet0/2
+2026-06-23 12:28:58  DEBUG        BR1-R1(config)#  network 10.10.2.1 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG      [SSH]  Disconnected from BR1-R1
+2026-06-23 12:28:58  INFO       [CONFIG] Interface summary for BR1-R1:
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/0          10.0.1.2/30         cost=10    Primary WAN Link | Branch-1 to HQ
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/1          10.0.2.2/30         cost=100   Backup WAN Link | Branch-1 to HQ
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/2          10.10.2.1/30        cost=1     LAN Uplink | BR1-R1 to BR1-SW1
+2026-06-23 12:28:58  INFO       └─ BR1-R1: done ✓
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ┌─ Configuring: BR1-SW1    [L3_SWITCH] @ 192.168.30.2
+2026-06-23 12:28:58  INFO       [SSH]  Connected to BR1-SW1 (192.168.30.2)
+2026-06-23 12:28:58  INFO       [CONFIG] Pushing 34 commands to BR1-SW1 ...
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# hostname BR1-SW1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# ip routing
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# no ip domain-lookup
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# service timestamps log datetime msec
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# logging buffered 16384
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# spanning-tree mode rapid-pvst
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# vlan 10
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  name MGMT
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# vlan 20
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  name USERS
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  description LAN Uplink | BR1-SW1 to BR1-R1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  no switchport
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  ip address 10.10.2.2 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# interface Vlan10
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  description SVI | Management VLAN 10
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  ip address 192.168.30.1 255.255.255.0
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# interface Vlan20
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  description SVI | Users VLAN 20
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  ip address 192.168.40.1 255.255.255.0
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# ip route 0.0.0.0 0.0.0.0 10.10.2.1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)# router ospf 1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  auto-cost reference-bandwidth 1000
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  passive-interface default
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  no passive-interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  network 10.10.2.2 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  network 192.168.30.1 0.0.0.255 area 0
+2026-06-23 12:28:58  DEBUG        BR1-SW1(config)#  network 192.168.40.1 0.0.0.255 area 0
+2026-06-23 12:28:58  DEBUG      [SSH]  Disconnected from BR1-SW1
+2026-06-23 12:28:58  INFO       [CONFIG] Interface summary for BR1-SW1:
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/1          10.10.2.2/30        cost=1     LAN Uplink | BR1-SW1 to BR1-R1
+2026-06-23 12:28:58  INFO                ✓  Vlan10                      192.168.30.1/24     cost=1     SVI | Management VLAN 10
+2026-06-23 12:28:58  INFO                ✓  Vlan20                      192.168.40.1/24     cost=1     SVI | Users VLAN 20
+2026-06-23 12:28:58  INFO       └─ BR1-SW1: done ✓
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ┌─ Configuring: BR2-R1     [ROUTER] @ 192.168.50.10
+2026-06-23 12:28:58  INFO       [SSH]  Connected to BR2-R1 (192.168.50.10)
+2026-06-23 12:28:58  INFO       [CONFIG] Pushing 29 commands to BR2-R1 ...
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# hostname BR2-R1
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# ip routing
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# no ip domain-lookup
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# service timestamps log datetime msec
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# logging buffered 16384
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  description Primary WAN Link | Branch-2 to HQ
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  ip address 10.0.3.2 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  description Backup WAN Link | Branch-2 to HQ
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  ip address 10.0.4.2 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  ip ospf cost 100
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# interface GigabitEthernet0/2
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  description LAN Uplink | BR2-R1 to BR2-SW1
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  ip address 10.10.3.1 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)# router ospf 1
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  auto-cost reference-bandwidth 1000
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  passive-interface default
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  no passive-interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  network 10.0.3.2 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  no passive-interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  network 10.0.4.2 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  no passive-interface GigabitEthernet0/2
+2026-06-23 12:28:58  DEBUG        BR2-R1(config)#  network 10.10.3.1 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG      [SSH]  Disconnected from BR2-R1
+2026-06-23 12:28:58  INFO       [CONFIG] Interface summary for BR2-R1:
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/0          10.0.3.2/30         cost=10    Primary WAN Link | Branch-2 to HQ
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/1          10.0.4.2/30         cost=100   Backup WAN Link | Branch-2 to HQ
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/2          10.10.3.1/30        cost=1     LAN Uplink | BR2-R1 to BR2-SW1
+2026-06-23 12:28:58  INFO       └─ BR2-R1: done ✓
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ┌─ Configuring: BR2-SW1    [L3_SWITCH] @ 192.168.50.2
+2026-06-23 12:28:58  INFO       [SSH]  Connected to BR2-SW1 (192.168.50.2)
+2026-06-23 12:28:58  INFO       [CONFIG] Pushing 34 commands to BR2-SW1 ...
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# hostname BR2-SW1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# ip routing
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# no ip domain-lookup
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# service timestamps log datetime msec
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# logging buffered 16384
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# spanning-tree mode rapid-pvst
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# vlan 10
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  name MGMT
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# vlan 20
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  name USERS
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  description LAN Uplink | BR2-SW1 to BR2-R1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  no switchport
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  ip address 10.10.3.2 255.255.255.252
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# interface Vlan10
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  description SVI | Management VLAN 10
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  ip address 192.168.50.1 255.255.255.0
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# interface Vlan20
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  description SVI | Users VLAN 20
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  ip address 192.168.60.1 255.255.255.0
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  ip ospf cost 1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  no shutdown
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# ip route 0.0.0.0 0.0.0.0 10.10.3.1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)# router ospf 1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  auto-cost reference-bandwidth 1000
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  passive-interface default
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  no passive-interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  network 10.10.3.2 0.0.0.3 area 0
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  network 192.168.50.1 0.0.0.255 area 0
+2026-06-23 12:28:58  DEBUG        BR2-SW1(config)#  network 192.168.60.1 0.0.0.255 area 0
+2026-06-23 12:28:58  DEBUG      [SSH]  Disconnected from BR2-SW1
+2026-06-23 12:28:58  INFO       [CONFIG] Interface summary for BR2-SW1:
+2026-06-23 12:28:58  INFO                ✓  GigabitEthernet0/1          10.10.3.2/30        cost=1     LAN Uplink | BR2-SW1 to BR2-R1
+2026-06-23 12:28:58  INFO                ✓  Vlan10                      192.168.50.1/24     cost=1     SVI | Management VLAN 10
+2026-06-23 12:28:58  INFO                ✓  Vlan20                      192.168.60.1/24     cost=1     SVI | Users VLAN 20
+2026-06-23 12:28:58  INFO       └─ BR2-SW1: done ✓
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       PHASE 1 COMPLETE  –  6 / 6 devices configured
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:58  INFO       PHASE 2 – BASELINE MONITORING CHECK
+2026-06-23 12:28:58  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       MONITORING CYCLE #01  –  2026-06-23 12:28:58
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       [MONITOR] WAN Link Status:
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-001  [PRIMARY]  HQ-Cairo to Branch-1-Alexandria | Primary         UP  ✓
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-002  [BACKUP ]  HQ-Cairo to Branch-1-Alexandria | Backup          UP  ✓
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-003  [PRIMARY]  HQ-Cairo to Branch-2-Giza | Primary               UP  ✓
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-004  [BACKUP ]  HQ-Cairo to Branch-2-Giza | Backup                UP  ✓
+2026-06-23 12:28:58  INFO       [MONITOR] End-to-End Ping Check:
+2026-06-23 12:28:58  INFO       [MONITOR]   Link      Source               → Destination           Status  Latency
+2026-06-23 12:28:58  INFO       [MONITOR]   ----------------------------------------------------------------------
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-001   HQ-R1(10.0.1.1)      → BR1-R1(10.0.1.2)      ✓  OK     4.7 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-002   HQ-R1(10.0.2.1)      → BR1-R1(10.0.2.2)      ✓  OK     33.99 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-003   HQ-R1(10.0.3.1)      → BR2-R1(10.0.3.2)      ✓  OK     4.11 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-004   HQ-R1(10.0.4.1)      → BR2-R1(10.0.4.2)      ✓  OK     32.78 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-001   HQ-SW1(192.168.10.1) → BR1-SW1(192.168.30.1)  ✓  OK     5.47 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-003   HQ-SW1(192.168.10.1) → BR2-SW1(192.168.50.1)  ✓  OK     8.54 ms
+2026-06-23 12:28:58  INFO       [MONITOR] ✓  All links operational
+2026-06-23 12:28:58  INFO       [MONITOR] ✓ Baseline OK – all links operational
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:58  INFO       PHASE 3A – FAULT INJECTION: WAN-001 (HQ ↔ Branch-1 Primary)
+2026-06-23 12:28:58  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:58  INFO       [SIM] Bringing down WAN-001 both endpoints ...
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       MONITORING CYCLE #02  –  2026-06-23 12:28:58
+2026-06-23 12:28:58  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:58  INFO       [MONITOR] WAN Link Status:
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-001  [PRIMARY]  HQ-Cairo to Branch-1-Alexandria | Primary         DOWN ✗
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-002  [BACKUP ]  HQ-Cairo to Branch-1-Alexandria | Backup          UP  ✓
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-003  [PRIMARY]  HQ-Cairo to Branch-2-Giza | Primary               UP  ✓
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-004  [BACKUP ]  HQ-Cairo to Branch-2-Giza | Backup                UP  ✓
+2026-06-23 12:28:58  INFO       [MONITOR] End-to-End Ping Check:
+2026-06-23 12:28:58  INFO       [MONITOR]   Link      Source               → Destination           Status  Latency
+2026-06-23 12:28:58  INFO       [MONITOR]   ----------------------------------------------------------------------
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-001   HQ-R1(10.0.1.1)      → BR1-R1(10.0.1.2)      ✗  FAILED (timeout)
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-002   HQ-R1(10.0.2.1)      → BR1-R1(10.0.2.2)      ✓  OK     32.47 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-003   HQ-R1(10.0.3.1)      → BR2-R1(10.0.3.2)      ✓  OK     8.49 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-004   HQ-R1(10.0.4.1)      → BR2-R1(10.0.4.2)      ✓  OK     32.33 ms
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-001   HQ-SW1(192.168.10.1) → BR1-SW1(192.168.30.1)  ✗  FAILED (timeout)
+2026-06-23 12:28:58  INFO       [MONITOR]   WAN-003   HQ-SW1(192.168.10.1) → BR2-SW1(192.168.50.1)  ✓  OK     6.68 ms
+2026-06-23 12:28:58  WARNING    [MONITOR] ⚠  Failed links: WAN-001
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:58  INFO       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+2026-06-23 12:28:58  INFO       [FAILOVER] PRIMARY LINK DOWN: WAN-001
+2026-06-23 12:28:58  INFO       [FAILOVER] HQ-Cairo to Branch-1-Alexandria | Primary
+2026-06-23 12:28:58  INFO       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+2026-06-23 12:28:58  INFO       [FAILOVER] Backup link WAN-002 is UP → switching over ...
+2026-06-23 12:28:58  INFO       [FAILOVER] 2 route(s) redirected to backup on HQ-R1
+2026-06-23 12:28:58  INFO       [FAILOVER] 2 route(s) redirected to backup on BR1-R1
+2026-06-23 12:28:58  INFO       [FAILOVER] Emergency config pushed to HQ-R1 (6 commands)
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   HQ-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   HQ-R1(config)#  ip ospf cost 65535
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   HQ-R1(config)#  description FAILED – DO NOT USE
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   HQ-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   HQ-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   HQ-R1(config)#  description ACTIVE BACKUP
+2026-06-23 12:28:58  INFO       [FAILOVER] Emergency config pushed to BR1-R1 (6 commands)
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   BR1-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   BR1-R1(config)#  ip ospf cost 65535
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   BR1-R1(config)#  description FAILED – DO NOT USE
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   BR1-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   BR1-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:58  DEBUG      [FAILOVER]   BR1-R1(config)#  description ACTIVE BACKUP
+2026-06-23 12:28:58  INFO       [FAILOVER] ✓ Backup ping OK  HQ-R1 → BR1-R1  31.2 ms
+2026-06-23 12:28:58  INFO       [FAILOVER] ✓ Failover complete – traffic now via WAN-002
+2026-06-23 12:28:58  INFO       
+2026-06-23 12:28:59  INFO       ─── Post-Failover Check ───
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       MONITORING CYCLE #03  –  2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       [MONITOR] WAN Link Status:
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001  [PRIMARY]  HQ-Cairo to Branch-1-Alexandria | Primary         DOWN ✗
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-002  [BACKUP ]  HQ-Cairo to Branch-1-Alexandria | Backup          UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003  [PRIMARY]  HQ-Cairo to Branch-2-Giza | Primary               UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-004  [BACKUP ]  HQ-Cairo to Branch-2-Giza | Backup                UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR] End-to-End Ping Check:
+2026-06-23 12:28:59  INFO       [MONITOR]   Link      Source               → Destination           Status  Latency
+2026-06-23 12:28:59  INFO       [MONITOR]   ----------------------------------------------------------------------
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001   HQ-R1(10.0.1.1)      → BR1-R1(10.0.1.2)      ✗  FAILED (timeout)
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-002   HQ-R1(10.0.2.1)      → BR1-R1(10.0.2.2)      ✓  OK     33.37 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003   HQ-R1(10.0.3.1)      → BR2-R1(10.0.3.2)      ✓  OK     8.22 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-004   HQ-R1(10.0.4.1)      → BR2-R1(10.0.4.2)      ✓  OK     33.42 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001   HQ-SW1(192.168.10.1) → BR1-SW1(192.168.30.1)  ✗  FAILED (timeout)
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003   HQ-SW1(192.168.10.1) → BR2-SW1(192.168.50.1)  ✓  OK     4.3 ms
+2026-06-23 12:28:59  WARNING    [MONITOR] ⚠  Failed links: WAN-001
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:59  INFO       PHASE 3B – FAULT INJECTION: WAN-003 (HQ ↔ Branch-2 Primary)
+2026-06-23 12:28:59  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:59  INFO       [SIM] Bringing down WAN-003 both endpoints ...
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       MONITORING CYCLE #04  –  2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       [MONITOR] WAN Link Status:
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001  [PRIMARY]  HQ-Cairo to Branch-1-Alexandria | Primary         DOWN ✗
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-002  [BACKUP ]  HQ-Cairo to Branch-1-Alexandria | Backup          UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003  [PRIMARY]  HQ-Cairo to Branch-2-Giza | Primary               DOWN ✗
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-004  [BACKUP ]  HQ-Cairo to Branch-2-Giza | Backup                UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR] End-to-End Ping Check:
+2026-06-23 12:28:59  INFO       [MONITOR]   Link      Source               → Destination           Status  Latency
+2026-06-23 12:28:59  INFO       [MONITOR]   ----------------------------------------------------------------------
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001   HQ-R1(10.0.1.1)      → BR1-R1(10.0.1.2)      ✗  FAILED (timeout)
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-002   HQ-R1(10.0.2.1)      → BR1-R1(10.0.2.2)      ✓  OK     31.62 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003   HQ-R1(10.0.3.1)      → BR2-R1(10.0.3.2)      ✗  FAILED (timeout)
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-004   HQ-R1(10.0.4.1)      → BR2-R1(10.0.4.2)      ✓  OK     32.5 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001   HQ-SW1(192.168.10.1) → BR1-SW1(192.168.30.1)  ✗  FAILED (timeout)
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003   HQ-SW1(192.168.10.1) → BR2-SW1(192.168.50.1)  ✗  FAILED (timeout)
+2026-06-23 12:28:59  WARNING    [MONITOR] ⚠  Failed links: WAN-001, WAN-003
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+2026-06-23 12:28:59  INFO       [FAILOVER] PRIMARY LINK DOWN: WAN-001
+2026-06-23 12:28:59  INFO       [FAILOVER] HQ-Cairo to Branch-1-Alexandria | Primary
+2026-06-23 12:28:59  INFO       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+2026-06-23 12:28:59  INFO       [FAILOVER] Backup link WAN-002 is UP → switching over ...
+2026-06-23 12:28:59  INFO       [FAILOVER] 0 route(s) redirected to backup on HQ-R1
+2026-06-23 12:28:59  INFO       [FAILOVER] 0 route(s) redirected to backup on BR1-R1
+2026-06-23 12:28:59  INFO       [FAILOVER] Emergency config pushed to HQ-R1 (6 commands)
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  ip ospf cost 65535
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  description FAILED – DO NOT USE
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  description ACTIVE BACKUP
+2026-06-23 12:28:59  INFO       [FAILOVER] Emergency config pushed to BR1-R1 (6 commands)
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR1-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR1-R1(config)#  ip ospf cost 65535
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR1-R1(config)#  description FAILED – DO NOT USE
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR1-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR1-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR1-R1(config)#  description ACTIVE BACKUP
+2026-06-23 12:28:59  INFO       [FAILOVER] ✓ Backup ping OK  HQ-R1 → BR1-R1  30.9 ms
+2026-06-23 12:28:59  INFO       [FAILOVER] ✓ Failover complete – traffic now via WAN-002
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+2026-06-23 12:28:59  INFO       [FAILOVER] PRIMARY LINK DOWN: WAN-003
+2026-06-23 12:28:59  INFO       [FAILOVER] HQ-Cairo to Branch-2-Giza | Primary
+2026-06-23 12:28:59  INFO       !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+2026-06-23 12:28:59  INFO       [FAILOVER] Backup link WAN-004 is UP → switching over ...
+2026-06-23 12:28:59  INFO       [FAILOVER] 2 route(s) redirected to backup on HQ-R1
+2026-06-23 12:28:59  INFO       [FAILOVER] 2 route(s) redirected to backup on BR2-R1
+2026-06-23 12:28:59  INFO       [FAILOVER] Emergency config pushed to HQ-R1 (6 commands)
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)# interface GigabitEthernet0/2
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  ip ospf cost 65535
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  description FAILED – DO NOT USE
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)# interface GigabitEthernet0/3
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   HQ-R1(config)#  description ACTIVE BACKUP
+2026-06-23 12:28:59  INFO       [FAILOVER] Emergency config pushed to BR2-R1 (6 commands)
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR2-R1(config)# interface GigabitEthernet0/0
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR2-R1(config)#  ip ospf cost 65535
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR2-R1(config)#  description FAILED – DO NOT USE
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR2-R1(config)# interface GigabitEthernet0/1
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR2-R1(config)#  ip ospf cost 10
+2026-06-23 12:28:59  DEBUG      [FAILOVER]   BR2-R1(config)#  description ACTIVE BACKUP
+2026-06-23 12:28:59  INFO       [FAILOVER] ✓ Backup ping OK  HQ-R1 → BR2-R1  29.2 ms
+2026-06-23 12:28:59  INFO       [FAILOVER] ✓ Failover complete – traffic now via WAN-004
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:59  INFO       PHASE 4 – PRIMARY LINK RECOVERY
+2026-06-23 12:28:59  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       =================================================================
+2026-06-23 12:28:59  INFO       [RECOVERY] Restoring primary link: WAN-001
+2026-06-23 12:28:59  INFO       =================================================================
+2026-06-23 12:28:59  INFO       [RECOVERY] OSPF neighbour restored on WAN-001
+2026-06-23 12:28:59  INFO       [RECOVERY] ✓ Primary link WAN-001 restored
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       =================================================================
+2026-06-23 12:28:59  INFO       [RECOVERY] Restoring primary link: WAN-003
+2026-06-23 12:28:59  INFO       =================================================================
+2026-06-23 12:28:59  INFO       [RECOVERY] OSPF neighbour restored on WAN-003
+2026-06-23 12:28:59  INFO       [RECOVERY] ✓ Primary link WAN-003 restored
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ─── Final Monitoring Check ───
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       MONITORING CYCLE #05  –  2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       [MONITOR] WAN Link Status:
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001  [PRIMARY]  HQ-Cairo to Branch-1-Alexandria | Primary         UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-002  [BACKUP ]  HQ-Cairo to Branch-1-Alexandria | Backup          UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003  [PRIMARY]  HQ-Cairo to Branch-2-Giza | Primary               UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-004  [BACKUP ]  HQ-Cairo to Branch-2-Giza | Backup                UP  ✓
+2026-06-23 12:28:59  INFO       [MONITOR] End-to-End Ping Check:
+2026-06-23 12:28:59  INFO       [MONITOR]   Link      Source               → Destination           Status  Latency
+2026-06-23 12:28:59  INFO       [MONITOR]   ----------------------------------------------------------------------
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001   HQ-R1(10.0.1.1)      → BR1-R1(10.0.1.2)      ✓  OK     4.52 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-002   HQ-R1(10.0.2.1)      → BR1-R1(10.0.2.2)      ✓  OK     30.39 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003   HQ-R1(10.0.3.1)      → BR2-R1(10.0.3.2)      ✓  OK     6.56 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-004   HQ-R1(10.0.4.1)      → BR2-R1(10.0.4.2)      ✓  OK     33.26 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-001   HQ-SW1(192.168.10.1) → BR1-SW1(192.168.30.1)  ✓  OK     7.85 ms
+2026-06-23 12:28:59  INFO       [MONITOR]   WAN-003   HQ-SW1(192.168.10.1) → BR2-SW1(192.168.50.1)  ✓  OK     7.4 ms
+2026-06-23 12:28:59  INFO       [MONITOR] ✓  All links operational
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:59  INFO       FINAL REPORTS
+2026-06-23 12:28:59  INFO       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-23 12:28:59  INFO       =================================================================
+2026-06-23 12:28:59  INFO       NETWORK SUMMARY
+2026-06-23 12:28:59  INFO       =================================================================
+2026-06-23 12:28:59  INFO         HQ-R1       [ROUTER   ]  UP=5 DOWN=0  ✓ OK
+2026-06-23 12:28:59  INFO         HQ-SW1      [L3_SWITCH]  UP=3 DOWN=0  ✓ OK
+2026-06-23 12:28:59  INFO         BR1-R1      [ROUTER   ]  UP=3 DOWN=0  ✓ OK
+2026-06-23 12:28:59  INFO         BR1-SW1     [L3_SWITCH]  UP=3 DOWN=0  ✓ OK
+2026-06-23 12:28:59  INFO         BR2-R1      [ROUTER   ]  UP=3 DOWN=0  ✓ OK
+2026-06-23 12:28:59  INFO         BR2-SW1     [L3_SWITCH]  UP=3 DOWN=0  ✓ OK
+2026-06-23 12:28:59  INFO       -----------------------------------------------------------------
+2026-06-23 12:28:59  INFO         WAN-001   [UP  ]  HQ-Cairo to Branch-1-Alexandria | Primary
+2026-06-23 12:28:59  INFO         WAN-002   [UP  ]  HQ-Cairo to Branch-1-Alexandria | Backup
+2026-06-23 12:28:59  INFO         WAN-003   [UP  ]  HQ-Cairo to Branch-2-Giza | Primary
+2026-06-23 12:28:59  INFO         WAN-004   [UP  ]  HQ-Cairo to Branch-2-Giza | Backup
+2026-06-23 12:28:59  INFO       =================================================================
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       [OSPF] Neighbour table (Area 0):
+2026-06-23 12:28:59  INFO       [OSPF]   HQ-R1       <-->  BR2-R1      State: FULL
+2026-06-23 12:28:59  INFO       [OSPF]   HQ-R1       <-->  BR1-R1      State: FULL
+2026-06-23 12:28:59  INFO       [OSPF]   BR1-R1      <-->  HQ-R1       State: FULL
+2026-06-23 12:28:59  INFO       [OSPF]   BR2-R1      <-->  HQ-R1       State: FULL
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       [RIB] Device      Prefix                  Next-Hop            Interface                     Cost   Type
+2026-06-23 12:28:59  INFO       [RIB] -----------------------------------------------------------------------------------------------
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       10.0.1.0/30             directly            GigabitEthernet0/0            10     C
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       10.0.2.0/30             directly            GigabitEthernet0/1            100    C
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       10.0.3.0/30             directly            GigabitEthernet0/2            10     C
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       10.0.4.0/30             directly            GigabitEthernet0/3            100    C
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       10.10.1.0/30            directly            GigabitEthernet0/4            1      C
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       10.10.2.0/30            10.0.1.2            GigabitEthernet0/0            11     O
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       10.10.3.0/30            10.0.3.2            GigabitEthernet0/2            11     O
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       192.168.10.0/24         10.10.1.2           GigabitEthernet0/4            2      O
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       192.168.20.0/24         10.10.1.2           GigabitEthernet0/4            2      O
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       192.168.30.0/24         10.0.1.2            GigabitEthernet0/0            12     O
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       192.168.40.0/24         10.0.1.2            GigabitEthernet0/0            12     O
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       192.168.50.0/24         10.0.1.2            GigabitEthernet0/0            12     O
+2026-06-23 12:28:59  INFO       [RIB] HQ-R1       192.168.60.0/24         10.0.1.2            GigabitEthernet0/0            12     O
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       MONITORING SUMMARY
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO         Cycles run       : 5
+2026-06-23 12:28:59  INFO         Pings sent       : 30
+2026-06-23 12:28:59  INFO         Pings OK         : 22
+2026-06-23 12:28:59  INFO         Pings failed     : 8
+2026-06-23 12:28:59  INFO         Avg latency (OK) : 18.32 ms
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       FAILOVER REPORT
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO         Event #1
+2026-06-23 12:28:59  INFO           Primary  : WAN-001
+2026-06-23 12:28:59  INFO           Backup   : WAN-002
+2026-06-23 12:28:59  INFO           Triggered: 2026-06-23 12:28:58
+2026-06-23 12:28:59  INFO           Recovered: YES  @ 2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO         Event #2
+2026-06-23 12:28:59  INFO           Primary  : WAN-001
+2026-06-23 12:28:59  INFO           Backup   : WAN-002
+2026-06-23 12:28:59  INFO           Triggered: 2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO           Recovered: YES  @ 2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO         Event #3
+2026-06-23 12:28:59  INFO           Primary  : WAN-003
+2026-06-23 12:28:59  INFO           Backup   : WAN-004
+2026-06-23 12:28:59  INFO           Triggered: 2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO           Recovered: YES  @ 2026-06-23 12:28:59
+2026-06-23 12:28:59  INFO       ─────────────────────────────────────────────────────────────────
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ===========================================================================
+2026-06-23 12:28:59  INFO       AUDIT LOG
+2026-06-23 12:28:59  INFO       ===========================================================================
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:58]  INTERFACE_CHANGE                HQ-R1                   GigabitEthernet0/0: DOWN
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:58]  INTERFACE_CHANGE                BR1-R1                  GigabitEthernet0/0: DOWN
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:58]  OSPF_NEIGHBOUR_DOWN             HQ-R1↔BR1-R1            Neighbour relationship removed
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:58]  ROUTE_UPDATE                    HQ-R1                   192.168.30.0/24 via 10.0.2.2 (GigabitEthernet0/1, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:58]  ROUTE_UPDATE                    HQ-R1                   192.168.40.0/24 via 10.0.2.2 (GigabitEthernet0/1, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:58]  ROUTE_UPDATE                    BR1-R1                  192.168.10.0/24 via 10.0.2.1 (GigabitEthernet0/1, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:58]  ROUTE_UPDATE                    BR1-R1                  192.168.20.0/24 via 10.0.2.1 (GigabitEthernet0/1, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  INTERFACE_CHANGE                HQ-R1                   GigabitEthernet0/2: DOWN
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  INTERFACE_CHANGE                BR2-R1                  GigabitEthernet0/0: DOWN
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  OSPF_NEIGHBOUR_DOWN             HQ-R1↔BR1-R1            Neighbour relationship removed
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  OSPF_NEIGHBOUR_DOWN             HQ-R1↔BR2-R1            Neighbour relationship removed
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    HQ-R1                   192.168.50.0/24 via 10.0.4.2 (GigabitEthernet0/3, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    HQ-R1                   192.168.60.0/24 via 10.0.4.2 (GigabitEthernet0/3, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    BR2-R1                  192.168.10.0/24 via 10.0.4.1 (GigabitEthernet0/1, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    BR2-R1                  192.168.20.0/24 via 10.0.4.1 (GigabitEthernet0/1, cost 102)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  INTERFACE_CHANGE                HQ-R1                   GigabitEthernet0/0: UP
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  INTERFACE_CHANGE                BR1-R1                  GigabitEthernet0/0: UP
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  OSPF_NEIGHBOUR_UP               HQ-R1↔BR1-R1            Neighbour relationship restored
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    HQ-R1                   192.168.30.0/24 via 10.0.1.2 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    HQ-R1                   192.168.40.0/24 via 10.0.1.2 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    HQ-R1                   192.168.50.0/24 via 10.0.1.2 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    HQ-R1                   192.168.60.0/24 via 10.0.1.2 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    BR1-R1                  192.168.10.0/24 via 10.0.1.1 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    BR1-R1                  192.168.20.0/24 via 10.0.1.1 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  INTERFACE_CHANGE                HQ-R1                   GigabitEthernet0/2: UP
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  INTERFACE_CHANGE                BR2-R1                  GigabitEthernet0/0: UP
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  OSPF_NEIGHBOUR_UP               HQ-R1↔BR2-R1            Neighbour relationship restored
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    BR2-R1                  192.168.10.0/24 via 10.0.3.1 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       [2026-06-23 12:28:59]  ROUTE_UPDATE                    BR2-R1                  192.168.20.0/24 via 10.0.3.1 (GigabitEthernet0/0, cost 12)
+2026-06-23 12:28:59  INFO       ===========================================================================
+2026-06-23 12:28:59  INFO       
+2026-06-23 12:28:59  INFO       ╔═══════════════════════════════════════════════════════════╗
+2026-06-23 12:28:59  INFO       ║          Automation cycle complete – TechLink v1.0        ║
+2026-06-23 12:28:59  INFO       ╚═══════════════════════════════════════════════════════════╝
